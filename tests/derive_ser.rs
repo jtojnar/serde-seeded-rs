@@ -44,11 +44,11 @@ pub struct Tuple(Seeded<u32>, Seeded<bool>);
 pub struct Struct {
 	foo: Seeded<bool>,
 	bar: Seeded<u32>,
-	#[seeded(with(serde_seeded::unseeded))]
+	#[seeded(with = "serde_seeded::unseeded")]
 	unseeded: Unseeded,
-	#[seeded(with(serde_seeded::unseeded_btreemap_key))]
+	#[seeded(with = "serde_seeded::unseeded_btreemap_key")]
 	btreemap: BTreeMap<u32, bool>,
-	#[seeded(with(serde_seeded::unseeded_hashmap_key))]
+	#[seeded(with = "serde_seeded::unseeded_hashmap_key")]
 	hashmap: HashMap<u32, bool>,
 }
 
