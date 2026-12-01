@@ -41,14 +41,16 @@ impl FieldAttributes {
 	pub fn parse_attributes(attrs: &[syn::Attribute]) -> Result<Self, Error> {
 		let mut result = Self::default();
 
-		for attr in attrs {
-			if attr.path().is_ident("seeded") {
-				match &attr.meta {
-					syn::Meta::List(list) => {
-						let a: Self = syn::parse2(list.tokens.clone())?;
-						result.merge_with(a)
+		for prefix in ["serde", "seeded"] {
+			for attr in attrs {
+				if attr.path().is_ident(prefix) {
+					match &attr.meta {
+						syn::Meta::List(list) => {
+							let a: Self = syn::parse2(list.tokens.clone())?;
+							result.merge_with(a)
+						}
+						_ => return Err(Error::ExpectedMetaList(attr.span())),
 					}
-					_ => return Err(Error::ExpectedMetaList(attr.span())),
 				}
 			}
 		}
@@ -171,14 +173,16 @@ impl TypeAttributes {
 	pub fn parse_attributes(attrs: &[syn::Attribute]) -> Result<Self, Error> {
 		let mut result = Self::default();
 
-		for attr in attrs {
-			if attr.path().is_ident("seeded") {
-				match &attr.meta {
-					syn::Meta::List(list) => {
-						let a: Self = syn::parse2(list.tokens.clone())?;
-						result.merge_with(a)
+		for prefix in ["serde", "seeded"] {
+			for attr in attrs {
+				if attr.path().is_ident(prefix) {
+					match &attr.meta {
+						syn::Meta::List(list) => {
+							let a: Self = syn::parse2(list.tokens.clone())?;
+							result.merge_with(a)
+						}
+						_ => return Err(Error::ExpectedMetaList(attr.span())),
 					}
-					_ => return Err(Error::ExpectedMetaList(attr.span())),
 				}
 			}
 		}
