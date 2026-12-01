@@ -1,5 +1,6 @@
 #![allow(dead_code)]
 
+use serde::Serialize;
 use serde_seeded::SerializeSeeded;
 use std::collections::{BTreeMap, HashMap};
 
@@ -46,6 +47,8 @@ pub struct Struct {
 	bar: Seeded<u32>,
 	#[seeded(with = "serde_seeded::unseeded")]
 	unseeded: Unseeded,
+	#[seeded(with_unseeded = "Unseeded")]
+	unseeded_with: Unseeded,
 	#[seeded(with = "serde_seeded::unseeded_btreemap_key")]
 	btreemap: BTreeMap<u32, bool>,
 	#[seeded(with = "serde_seeded::unseeded_hashmap_key")]

@@ -23,11 +23,16 @@ impl Error {
 	}
 }
 
+pub enum With {
+	Seeded(syn::Path),
+	Unseeded(syn::Path),
+}
+
 #[derive(Default)]
 pub struct FieldAttributes {
 	pub skip: bool,
 	pub default: bool,
-	pub with: Option<syn::Path>,
+	pub with: Option<With>,
 	pub skip_serializing_if: Option<syn::Path>,
 	pub rename: Option<String>,
 }
@@ -94,7 +99,10 @@ impl syn::parse::Parse for FieldAttributes {
 				FieldAttribute::Skip => result.skip = true,
 				FieldAttribute::Default => result.default = true,
 				FieldAttribute::With(path) => {
-					result.with = Some(path);
+					result.with = Some(With::Seeded(path));
+				}
+				FieldAttribute::WithUnseeded(path) => {
+					result.with = Some(With::Unseeded(path));
 				}
 				FieldAttribute::SkipSerializingIf(path) => {
 					result.skip_serializing_if = Some(path);
@@ -125,6 +133,7 @@ pub enum FieldAttribute {
 	Skip,
 	Default,
 	With(syn::Path),
+	WithUnseeded(syn::Path),
 	SkipSerializingIf(syn::Path),
 	Rename(syn::LitStr),
 }
@@ -138,6 +147,8 @@ impl syn::parse::Parse for FieldAttribute {
 			Ok(Self::Default)
 		} else if id == "with" {
 			parse_eq_or_parenthesized(input).map(Self::With)
+		} else if id == "with_unseeded" {
+			parse_eq_or_parenthesized(input).map(Self::WithUnseeded)
 		} else if id == "skip_serializing_if" {
 			parse_eq_or_parenthesized(input).map(Self::SkipSerializingIf)
 		} else if id == "rename" {
